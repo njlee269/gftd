@@ -1,0 +1,457 @@
+/* ————————————————————————————————
+   GFTD design system
+   gallery white · ink · sold red · matte glass
+———————————————————————————————— */
+:root {
+  --paper: #f6f5f2;
+  --paper-2: #efeeea;
+  --ink: #141414;
+  --ink-60: rgba(20, 20, 20, 0.6);
+  --ink-40: rgba(20, 20, 20, 0.4);
+  --ink-08: rgba(20, 20, 20, 0.08);
+  --red: #e8382a;
+  --blue: #1a6dff;
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(20, 20, 20, 0.09);
+  --blur: saturate(160%) blur(22px);
+  --r-lg: 26px;
+  --r-md: 18px;
+  --shadow-soft: 0 18px 50px -20px rgba(20, 20, 20, 0.25);
+  --shadow-card: 0 10px 30px -12px rgba(20, 20, 20, 0.28);
+  --font: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Inter', Arial,
+    sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* paper grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#root {
+  position: relative;
+  z-index: 2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ——— type ——— */
+.display {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+
+.serif-note {
+  font-style: italic;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--ink-60);
+}
+
+/* ——— glass ——— */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.glass-strong {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ——— buttons ——— */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 14px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s,
+    background 0.25s, color 0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.btn.ghost {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  color: var(--ink);
+  border: 1px solid var(--glass-border);
+}
+
+.btn.red {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ——— chips ——— */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
+  color: var(--ink-60);
+  transition: all 0.2s;
+}
+
+.chip.active,
+.chip:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.sold-tag {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+/* ——— layout ——— */
+.wrap {
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 110px 0;
+}
+
+/* ——— nav ——— */
+.nav-shell {
+  position: fixed;
+  top: 18px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 999px;
+}
+
+.nav img.mark {
+  height: 26px;
+  width: auto;
+  margin: 0 10px 0 8px;
+  mix-blend-mode: multiply;
+}
+
+.nav a.link {
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-60);
+  transition: all 0.2s;
+}
+
+.nav a.link:hover {
+  color: var(--ink);
+}
+
+.nav a.link.on {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ——— hero float cards ——— */
+.float-card {
+  position: absolute;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 6px solid #fff;
+  background: #fff;
+  will-change: transform;
+}
+
+.float-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ——— marquee ——— */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid var(--ink-08);
+  border-bottom: 1px solid var(--ink-08);
+  padding: 18px 0;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.marquee-inner {
+  display: inline-flex;
+  gap: 48px;
+  padding-right: 48px;
+  animation: marquee 28s linear infinite;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+}
+
+.marquee-inner span {
+  display: inline-flex;
+  align-items: center;
+  gap: 48px;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ——— gallery grid ——— */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 26px;
+}
+
+.art-card {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--ink-08);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s;
+}
+
+.art-card:hover {
+  transform: translateY(-6px) rotate(-0.4deg);
+  box-shadow: var(--shadow-soft);
+}
+
+.art-card .img-box {
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+
+.art-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.art-card:hover img {
+  transform: scale(1.045);
+}
+
+.art-card .meta {
+  padding: 16px 18px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.art-card .meta h3 {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.art-card .meta .price {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-60);
+  white-space: nowrap;
+}
+
+.art-card .badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+}
+
+/* ——— detail ——— */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ai-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--ink-08);
+  overflow: hidden;
+}
+
+.ai-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--ink);
+}
+
+/* ——— forms ——— */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+
+.field input,
+.field textarea,
+.field select {
+  font-family: inherit;
+  font-size: 15px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.7);
+  outline: none;
+  transition: border 0.2s;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--ink);
+}
+
+/* ——— misc ——— */
+.hr {
+  height: 1px;
+  background: var(--ink-08);
+  border: 0;
+}
+
+.footer {
+  border-top: 1px solid var(--ink-08);
+  padding: 54px 0 70px;
+  font-size: 12.5px;
+  color: var(--ink-40);
+  line-height: 1.8;
+}
+
+.big-word {
+  font-size: clamp(64px, 14vw, 190px);
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 70px 0;
+  }
+  .nav a.link {
+    padding: 8px 11px;
+    font-size: 12.5px;
+  }
+}

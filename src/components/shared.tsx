@@ -10,6 +10,7 @@ export function Nav() {
   const links = [
     { to: '/', label: 'Home' },
     { to: '/gallery', label: 'Gallery' },
+    { to: '/room', label: 'The Room' },
     { to: '/sell', label: 'Sell your art' },
     { to: '/curate', label: 'Curation' },
     { to: '/about', label: 'About' },

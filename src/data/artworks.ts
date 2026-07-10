@@ -250,7 +250,7 @@ export const artworks: Artwork[] = [
     artist: 'JL',
     artistHandle: '@ongod.studio',
     year: 2024,
-    image: 'art/art-03.jpg',
+    image: 'art/art-10.jpg',
     story:
       'Hand-crocheted over three evenings and two seasons of a show I don\'t remember. One of one. Fits a sketchbook, a tangerine, and your feelings.',
     medium: 'Hand crochet, cotton yarn',
@@ -266,7 +266,7 @@ export const artworks: Artwork[] = [
     artist: 'JL',
     artistHandle: '@ongod.studio',
     year: 2024,
-    image: 'art/art-14.jpg',
+    image: 'art/art-10.jpg',
     story:
       'Same family as SAGE, looser gauge, bigger heart. The flap button is a tiny flower because of course it is.',
     medium: 'Hand crochet, cotton yarn',

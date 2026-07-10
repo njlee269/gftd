@@ -446,6 +446,63 @@ img {
   font-size: clamp(64px, 14vw, 190px);
 }
 
+/* ——— kids-handwriting landing ——— */
+.hand {
+  font-family: 'Shantell Sans', 'Comic Sans MS', cursive;
+}
+.hero-word {
+  font-family: 'Shantell Sans', 'Comic Sans MS', cursive;
+  font-weight: 800;
+  font-size: clamp(52px, 11vw, 132px);
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+}
+.hero-tag {
+  font-size: clamp(16px, 2.3vw, 24px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-60);
+  margin-top: clamp(8px, 1.6vh, 18px);
+}
+.btn.hand {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.hero-boi {
+  width: clamp(280px, 40vw, 540px);
+  max-height: 44vh;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+/* CSS-driven so the landing still appears if it loads in a background tab */
+.hero-in {
+  opacity: 0;
+  animation: heroIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-float {
+  animation: floatY 6s ease-in-out infinite;
+}
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
 @media (max-width: 640px) {
   .section {
     padding: 70px 0;
@@ -454,4 +511,503 @@ img {
     padding: 8px 11px;
     font-size: 12.5px;
   }
+}
+
+/* ============ THE ROOM — curved 3D wall ============ */
+.room {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background: radial-gradient(120% 90% at 50% 40%, #16151a 0%, #090909 55%, #030303 100%);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+}
+.room:active {
+  cursor: grabbing;
+}
+/* the title lives in its own solid band at the top — the wall below is clipped,
+   so tiles can never ride up over the heading no matter the zoom or screen size */
+.room-head {
+  position: relative;
+  z-index: 8;
+  flex: none;
+  text-align: center;
+  pointer-events: none;
+  padding: 104px 20px 24px;
+  background: linear-gradient(180deg, #070708 0%, #070708 60%, rgba(7, 7, 8, 0) 100%);
+}
+.room-title {
+  color: #fff;
+  font-size: clamp(38px, 7vw, 92px);
+  margin: 8px 0 10px;
+}
+.room-hint {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.32);
+}
+.room-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+  perspective-origin: 50% 50%;
+}
+.room-cylinder {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.room-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin-left: -105px; /* -TILE_W / 2 */
+  margin-top: -79px; /* -TILE_H / 2 */
+  transform-style: preserve-3d;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.room-tile-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.9);
+  background: #f4f3f0;
+}
+.room-tile-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+.room-tile-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+}
+.room-sold {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 3px 6px;
+  background: var(--red);
+  color: #fff;
+  border-radius: 3px;
+}
+.room-tile-label {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  text-align: center;
+  color: #fff;
+  pointer-events: none;
+}
+.room-tile-label strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.room-tile-label span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.5);
+}
+.room-fog {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 60% at 50% 50%, transparent 40%, rgba(3, 3, 3, 0.55) 78%, #030303 100%),
+    linear-gradient(90deg, #030303 0%, transparent 16%, transparent 84%, #030303 100%);
+}
+
+/* ============ GALLERY — curved arc coverflow ============ */
+.gal-stage {
+  position: relative;
+  height: 60vh;
+  min-height: 460px;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1300px;
+  perspective-origin: 50% 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.gal-stage:active {
+  cursor: grabbing;
+}
+.gal-arc {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.arc-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 208px;
+  height: 260px;
+  margin-left: -104px;
+  margin-top: -130px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+}
+.arc-card-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--ink-08);
+  box-shadow: 0 30px 70px -30px rgba(20, 20, 20, 0.55);
+}
+.arc-card-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* zoom past the product-shot white margin so the art reads closer to full-bleed */
+  transform: scale(1.32);
+  display: block;
+  pointer-events: none;
+}
+.arc-card-face .sold-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+.gal-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 6px;
+}
+.gal-caption-text {
+  text-align: center;
+  min-width: 260px;
+}
+.gal-caption-text h3 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.gal-caption-text span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink-60);
+}
+.gal-caption-text em {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--ink-40);
+}
+.gal-nav {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.gal-nav:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+.gal-nav:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ============ floating detail overlay (spatial) ============ */
+.detail-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(28, 26, 22, 0.32);
+  -webkit-backdrop-filter: saturate(120%) blur(14px);
+  backdrop-filter: saturate(120%) blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.detail-close {
+  position: fixed;
+  top: 26px;
+  right: 30px;
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  font-size: 15px;
+  cursor: pointer;
+}
+.detail-close:hover {
+  transform: scale(1.06);
+}
+.detail-room {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 72px);
+  width: 100%;
+  max-width: 1120px;
+  perspective: 1400px;
+}
+.detail-art {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(280px, 40vw, 460px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.detail-art img {
+  position: relative;
+  width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 50px 90px -30px rgba(20, 20, 20, 0.6), 0 0 0 1px rgba(20, 20, 20, 0.05);
+  z-index: 2;
+}
+.detail-glow {
+  position: absolute;
+  inset: -18%;
+  background: radial-gradient(50% 50% at 50% 55%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%);
+  filter: blur(20px);
+  z-index: 1;
+}
+.detail-panel {
+  flex: 0 1 440px;
+  max-width: 460px;
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: 30px 30px 28px;
+  border-radius: var(--r-lg);
+}
+.detail-price {
+  padding: 20px 20px 16px;
+  margin-top: 4px;
+}
+/* price line — the number up front, valuation tucked behind a toggle */
+.detail-priceline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.price-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--ink-40);
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+.price-toggle:hover {
+  color: var(--ink);
+}
+.price-toggle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  flex: none;
+}
+/* actions — purchase spans the top, gift + bag share the row below */
+.detail-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 22px;
+}
+.detail-actions .btn {
+  width: 100%;
+  justify-content: center;
+  padding: 14px 16px;
+  font-size: 13.5px;
+}
+.detail-actions .btn.red {
+  grid-column: 1 / -1;
+}
+.detail-actions .btn.ghost.on {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .gal-stage {
+    height: 52vh;
+    min-height: 380px;
+  }
+  .arc-card {
+    width: 230px;
+    height: 300px;
+    margin-left: -115px;
+    margin-top: -150px;
+  }
+  .detail-scrim {
+    padding: 18px;
+    align-items: flex-start;
+  }
+  .detail-room {
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    max-height: 100%;
+    padding: 60px 0 20px;
+  }
+  .detail-art {
+    width: clamp(200px, 62vw, 320px);
+  }
+  .detail-panel {
+    flex: 1 1 auto;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* ============ checkout payment sheet ============ */
+.pay-sheet {
+  padding: 30px 30px 26px;
+  max-width: 440px;
+  width: 100%;
+  border-radius: var(--r-lg);
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.pay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 4px;
+}
+.pay-method {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+}
+.pay-method:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.75);
+}
+.pay-method.on {
+  border-color: var(--ink);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+.pay-icon {
+  font-size: 18px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+.pay-label {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.pay-sub {
+  font-size: 11px;
+  color: var(--ink-40);
+}
+.pay-panel {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--glass-border);
+}
+
+/* ============ home brush canvas + glass cursor ============ */
+.hero-brush,
+.hero-brush a,
+.hero-brush button {
+  cursor: none;
+}
+.brush-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.brush-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 60%, rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(2px) saturate(130%);
+  backdrop-filter: blur(2px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.7), inset 0 -2px 6px rgba(0, 0, 0, 0.06), 0 6px 18px rgba(20, 20, 20, 0.14);
+  transition: opacity 0.25s ease;
+  will-change: transform;
 }
